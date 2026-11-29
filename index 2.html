@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahabib Hasan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #0a0a0b;
+      --bg-card: #151417;
+      --bg-input: #0e0e10;
+      --border-card: rgba(255, 255, 255, 0.09);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --pill-bg: #1c1b20;
+      --pill-active-bg: #f4f4f5;
+      --pill-active-text: #0a0a0b;
+      --divider: rgba(255, 255, 255, 0.14);
+    }
+
+    html.light {
+      --bg-page: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-input: #f8f8fa;
+      --border-card: rgba(0, 0, 0, 0.09);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --pill-bg: #f0f0f3;
+      --pill-active-bg: #18181b;
+      --pill-active-text: #ffffff;
+      --divider: rgba(0, 0, 0, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .editorial-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .avatar-circle {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.25));
+      border: 1px solid var(--border-card);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    html.light .avatar-circle {
+      background: radial-gradient(circle at 30% 30%, #ffffff, #e4e4e7);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .theme-btn, .pill-btn {
+      background-color: var(--pill-bg);
+      border: 1px solid var(--border-card);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.active {
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+    }
+
+    .hairline {
+      height: 1px;
+      background-color: var(--divider);
+    }
+
+    .contact-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+    }
+
+    .contact-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.75;
+    }
+
+    .contact-input:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    html.light .contact-input:focus {
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen px-4 py-6 sm:py-10 flex flex-col items-center">
+
+  <div class="w-full max-w-[440px] space-y-5">
+
+    <!-- Top Floating Pill Navbar -->
+    <header class="editorial-card rounded-full px-5 py-2.5 flex items-center justify-between shadow-lg sticky top-4 z-50 backdrop-blur-md">
+      <a href="#" class="font-serif-editorial text-[15px] font-normal tracking-tight whitespace-nowrap" style="color: var(--text-primary);">
+        Mahabib Hasan
+      </a>
+
+      <nav class="flex items-center gap-3.5 sm:gap-5 text-[13px] font-normal" style="color: var(--text-secondary);">
+        <a href="#about" class="hover:opacity-80 transition">About</a>
+        <a href="#focus" class="hover:opacity-80 transition">Focus</a>
+        <a href="#contact" class="hover:opacity-80 transition">Contact</a>
+      </nav>
+
+      <button id="theme-toggle" aria-label="Toggle theme" class="theme-btn w-8 h-8 rounded-full flex items-center justify-center hover:scale-105 cursor-pointer">
+        <svg id="sun-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+        </svg>
+        <svg id="moon-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero Card -->
+    <section class="editorial-card rounded-[28px] p-7 sm:p-8 shadow-xl">
+      <div class="avatar-circle w-24 h-24 rounded-full flex items-center justify-center mb-8">
+        <svg class="w-8 h-8" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="3.2"></circle>
+          <path stroke-linecap="round" d="M5.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"></path>
+        </svg>
+      </div>
+
+      <h1 class="font-script text-[54px] sm:text-[62px] leading-[1.05] tracking-normal font-normal mb-6 select-none" style="color: var(--text-primary);">
+        Mahabib<br>Hasan
+      </h1>
+
+      <div class="hairline w-full mb-6"></div>
+
+      <p class="text-[16px] sm:text-[17px] leading-[1.6] font-normal" style="color: var(--text-secondary);">
+        Public figure, speaker, and voice for the people and causes I believe in.
+      </p>
+    </section>
+
+    <!-- About Card -->
+    <section id="about" class="editorial-card rounded-[28px] p-7 sm:p-8 shadow-xl">
+      <h2 class="font-serif-editorial text-[28px] font-normal tracking-tight mb-5" style="color: var(--text-primary);">
+        About
+      </h2>
+      <p class="font-serif-editorial text-[18px] leading-[1.75] font-normal" style="color: var(--text-secondary);">
+        I’m Mahabib Hasan. I believe a voice is worth nothing unless it’s used to move people toward something better. Based in Dhaka, I focus on meaningful ideas, community impact, and honest dialogue that inspires positive change.
+      </p>
+    </section>
+
+    <!-- Focus Card -->
+    <section id="focus" class="editorial-card rounded-[28px] p-7 sm:p-8 shadow-xl space-y-5">
+      <h2 class="font-serif-editorial text-[28px] font-normal tracking-tight" style="color: var(--text-primary);">
+        Focus
+      </h2>
+
+      <div class="space-y-4">
+        <div class="pt-1">
+          <h3 class="font-serif-editorial text-[18px] font-medium mb-1" style="color: var(--text-primary);">
+            Public Speaking &amp; Advocacy
+          </h3>
+          <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+            Sharing clear perspectives and standing up for youth empowerment, purpose, and social responsibility.
+          </p>
+        </div>
+
+        <div class="hairline w-full"></div>
+
+        <div>
+          <h3 class="font-serif-editorial text-[18px] font-medium mb-1" style="color: var(--text-primary);">
+            Digital Storytelling &amp; Media
+          </h3>
+          <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+            Crafting impactful visual narratives, sports edits, and authentic digital presence across platforms.
+          </p>
+        </div>
+
+        <div class="hairline w-full"></div>
+
+        <div>
+          <h3 class="font-serif-editorial text-[18px] font-medium mb-1" style="color: var(--text-primary);">
+            Business &amp; Leadership
+          </h3>
+          <p class="text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+            Exploring modern commerce, strategic communication, and building lasting value with integrity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Card (Exact Old Layout + Working Socials) -->
+    <section id="contact" class="editorial-card rounded-[28px] p-7 sm:p-8 shadow-xl space-y-5">
+      <h2 class="font-serif-editorial text-[28px] font-normal tracking-tight" style="color: var(--text-primary);">
+        Contact
+      </h2>
+
+      <!-- Direct Email Box -->
+      <div class="rounded-2xl p-4 space-y-3" style="border: 1px solid var(--border-card); background-color: rgba(255,255,255,0.015);">
+        <div class="text-[11px] uppercase tracking-[0.12em] font-medium" style="color: var(--text-secondary);">
+          DIRECT EMAIL
+        </div>
+        <div class="text-[14.5px] font-medium break-all" style="color: var(--text-primary);">
+          Contactmahabibhasan@gmail.com
+        </div>
+        <button onclick="copyEmail()" class="pill-btn rounded-full px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-2 hover:opacity-90 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect width="13" height="13" x="9" y="9" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+          </svg>
+          <span id="copy-btn-text">Copy Email</span>
+        </button>
+      </div>
+
+      <!-- Topic Filter Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="selectTopic(this, 'General Inquiry')" class="pill-btn active rounded-full px-4 py-1.5 text-[13px] font-medium cursor-pointer">
+          General
+        </button>
+        <button type="button" onclick="selectTopic(this, 'Speaking Invitation')" class="pill-btn rounded-full px-4 py-1.5 text-[13px] font-medium cursor-pointer">
+          Speaking
+        </button>
+        <button type="button" onclick="selectTopic(this, 'Media Inquiry')" class="pill-btn rounded-full px-4 py-1.5 text-[13px] font-medium cursor-pointer">
+          Media
+        </button>
+        <button type="button" onclick="selectTopic(this, 'Collaboration')" class="pill-btn rounded-full px-4 py-1.5 text-[13px] font-medium cursor-pointer">
+          Collaboration
+        </button>
+      </div>
+
+      <!-- Message Form -->
+      <form onsubmit="sendEmail(event)" class="space-y-3">
+        <input id="email-subject" type="text" placeholder="Your Name or Subject" class="contact-input w-full rounded-xl px-4 py-3 text-[14px] transition" />
+        <textarea id="email-body" rows="4" placeholder="Write your message..." class="contact-input w-full rounded-xl px-4 py-3 text-[14px] transition resize-none"></textarea>
+
+        <div class="pt-1">
+          <button type="submit" class="rounded-full px-6 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 transition hover:opacity-90 cursor-pointer" style="background-color: var(--pill-active-bg); color: var(--pill-active-text);">
+            <span>Send Email</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Divider -->
+      <div class="hairline w-full"></div>
+
+      <!-- Bottom Social Pills Row -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="https://instagram.com/mahabibh._" target="_blank" rel="noopener noreferrer" class="pill-btn rounded-full px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-2 hover:opacity-90">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <a href="https://x.com/mhbadhontwt" target="_blank" rel="noopener noreferrer" class="pill-btn rounded-full px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-2 hover:opacity-90">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>X</span>
+        </a>
+
+        <a href="https://facebook.com/m4habib" target="_blank" rel="noopener noreferrer" class="pill-btn rounded-full px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-2 hover:opacity-90">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+      <p class="text-[11.5px] tracking-wide" style="color: var(--text-secondary);">
+        &copy; 2026 Mahabib Hasan. All rights reserved.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    let selectedTopic = 'General Inquiry';
+
+    toggleBtn.addEventListener('click', () => {
+      const isLight = htmlEl.classList.toggle('light');
+      htmlEl.classList.toggle('dark', !isLight);
+      sunIcon.classList.toggle('hidden', isLight);
+      moonIcon.classList.toggle('hidden', !isLight);
+    });
+
+    function copyEmail() {
+      navigator.clipboard.writeText('Contactmahabibhasan@gmail.com').then(() => {
+        const label = document.getElementById('copy-btn-text');
+        label.textContent = 'Copied!';
+        setTimeout(() => { label.textContent = 'Copy Email'; }, 2000);
+      });
+    }
+
+    function selectTopic(btn, topic) {
+      selectedTopic = topic;
+      document.querySelectorAll('.pill-btn[type="button"]').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function sendEmail(e) {
+      e.preventDefault();
+      const subjectInput = document.getElementById('email-subject').value.trim();
+      const bodyInput = document.getElementById('email-body').value.trim();
+      const subject = encodeURIComponent(subjectInput ? `[${selectedTopic}] ${subjectInput}` : selectedTopic);
+      const body = encodeURIComponent(bodyInput);
+      window.location.href = `mailto:Contactmahabibhasan@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
